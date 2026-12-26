@@ -48,6 +48,7 @@ body{
 }
 img{display:block;max-width:100%}
 h1,h2,h3{margin:0;font-weight:700}
+.hero h1,.sec-head h2,.surprise h2,.foot .name,.sign{word-spacing:.1em}
 p{margin:0 0 1.05em}
 section{position:relative}
 
@@ -180,7 +181,10 @@ section{position:relative}
 .card::before{
   content:"";position:absolute;inset:9px;border:1px solid rgba(201,161,91,.18);border-radius:19px;pointer-events:none;
 }
-.card__q{font-family:'Aref Ruqaa',serif;font-size:44px;color:var(--gold);line-height:.6;opacity:.85;margin:0 0 10px}
+.card__orn{margin:0 auto 18px;color:rgba(201,161,91,.55)}
+.card__orn::before,.card__orn::after{width:38px;background:linear-gradient(90deg,transparent,rgba(201,161,91,.55))}
+.card__orn::after{background:linear-gradient(270deg,transparent,rgba(201,161,91,.55))}
+.card__orn i{background:rgba(201,161,91,.65)}
 .card p{
   font-family:'Amiri',serif;
   font-size:20.5px;
@@ -216,6 +220,7 @@ section{position:relative}
   transition:transform .18s ease, box-shadow .18s ease;
 }
 .btn:active{transform:translateY(1px) scale(.99)}
+.btn.is-done{cursor:default;background:linear-gradient(180deg,#FFF3DA,#EFD5A4);box-shadow:0 10px 22px -14px rgba(201,161,91,.7), inset 0 1px 0 rgba(255,255,255,.7)}
 .btn:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .reveal-card{
   max-height:0;overflow:hidden;opacity:0;
@@ -372,7 +377,7 @@ html.js .reveal.in{opacity:1;transform:none}
   <section class="words">
     <div class="wrap">
       <div class="card reveal">
-        <div class="card__q" aria-hidden="true">”</div>
+        <div class="orn card__orn" aria-hidden="true"><i></i></div>
         <p>ماما، كل سنة وانتي طيبة.</p>
         <p>النهاردة شوفتك واخدة شهادة الماجستير، وافتكرت قد إيه انتي تعبتي عشان توصلي للحظة دي. محدش شاف التعب ده غيرنا.</p>
         <p>انتي أقوى ست أعرفها، وأحن واحدة. ربنا يخليكي لينا، ويخليكي دايمًا مبسوطة.</p>
@@ -385,7 +390,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <div class="wrap">
       <div class="surprise__box reveal">
         <h2>فيه حاجة كمان</h2>
-        <p class="surprise__hint">دوسي على الزرار</p>
+        <p class="surprise__hint" id="giftHint">دوسي على الزرار</p>
         <button class="btn" id="giftBtn" type="button" aria-expanded="false" aria-controls="giftCard">افتحي المفاجأة</button>
         <div class="reveal-card" id="giftCard" role="region" aria-label="رسالة المفاجأة">
           <div class="reveal-card__inner">
@@ -447,6 +452,8 @@ html.js .reveal.in{opacity:1;transform:none}
     card.classList.toggle('open', opened);
     btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
     btn.textContent = opened ? 'كل سنة وانتي طيبة' : 'افتحي المفاجأة';
+    btn.classList.toggle('is-done', opened);
+    document.getElementById('giftHint').style.display = opened ? 'none' : '';
     if (opened){
       hearts();
       setTimeout(function(){ card.scrollIntoView({behavior:'smooth', block:'center'}); }, 220);
